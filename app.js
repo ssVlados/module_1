@@ -118,6 +118,7 @@ function log(message, isError = false) {
   div.textContent = entry;
   box.appendChild(div);
   box.scrollTop = box.scrollHeight;
+  updateLogBtn();
 }
 
 // ============================================================
@@ -329,7 +330,25 @@ function clearAll() {
   document.getElementById('confPct').textContent = '0%';
   document.getElementById('scoresList').innerHTML = '<div class="empty-state">Результат з\'явиться тут</div>';
   lastResult = null;
+  // BUG-001 fix: очищуємо журнал разом з іншими полями
+  logs.length = 0;
+  document.getElementById('logBox').innerHTML = '';
+  try { localStorage.removeItem('doc_classifier_logs'); } catch (e) {}
+  updateLogBtn();
   log('Очищено');
+}
+
+// BUG-002 fix: оновлюємо стан кнопки залежно від наявності логів
+function updateLogBtn() {
+  const btn = document.querySelector('.btn-log');
+  if (!btn) return;
+  if (logs.length === 0) {
+    btn.style.opacity = '0.4';
+    btn.style.cursor = 'not-allowed';
+  } else {
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+  }
 }
 
 function downloadLog() {
