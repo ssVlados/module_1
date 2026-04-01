@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Категоризація документів v1.0</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <span class="logo">📄</span>
+  <h1>Категоризація документів</h1>
+  <span class="ver">v1.0.0</span>
+</header>
+
+<div class="main">
+
+  <!-- ЛІВА ПАНЕЛЬ -->
+  <div class="left">
+    <div>
+      <div class="label">Текст документа <span class="hint">мін. 15 символів</span></div>
+      <textarea id="docText" placeholder="Введіть або вставте текст документа тут..."></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="classify()">🔍 Класифікувати</button>
+      <button class="btn-secondary" onclick="loadFile()">📂 Завантажити .txt</button>
+      <button class="btn-success" onclick="saveResult()">💾 Зберегти результат</button>
+      <button class="btn-danger" onclick="clearAll()">🗑 Очистити</button>
+    </div>
+    <input type="file" id="fileInput" accept=".txt" style="display:none" onchange="onFileSelected(event)"/>
+  </div>
+
+  <!-- ПРАВА ПАНЕЛЬ -->
+  <div class="right">
+
+    <!-- Результат -->
+    <div class="panel">
+      <div class="label">Категорія</div>
+      <div class="result-cat" id="resultCat">—</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="conf-pct" id="confPct">0%</div>
+    </div>
+
+    <!-- Усі оцінки -->
+    <div class="panel">
+      <div class="label">Усі категорії</div>
+      <div class="scores-list" id="scoresList">
+        <div class="empty-state">Результат з'явиться тут</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ЛОГ -->
+<div class="log-section">
+  <div class="log-header">
+    // ЖУРНАЛ ПОДІЙ
+    <button class="btn-log" onclick="downloadLog()">⬇ Скачати .log</button>
+  </div>
+  <div id="logBox"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

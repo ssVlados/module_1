@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "appName": "Категоризація документів",
+  "model": {
+    "ngramMin": 1,
+    "ngramMax": 2
+  },
+  "ui": {
+    "maxLogEntries": 100,
+    "minTextLength": 15
+  }
+}
